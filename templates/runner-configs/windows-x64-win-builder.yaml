@@ -24,7 +24,7 @@ runner_config:
     - r7a.xlarge        # AMD Zen4 (Genoa)
     - r7i.xlarge        # Intel Sapphire Rapids
     - r7iz.xlarge       # Intel Sapphire Rapids (high-frequency)
-    # Older generations retained for spot-capacity diversity (local NVMe)
+    # Older generations retained as capacity fallbacks (local NVMe)
     - r6id.xlarge       # Intel Ice Lake
     - r5ad.xlarge       # AMD EPYC
     - r5d.xlarge        # Intel
