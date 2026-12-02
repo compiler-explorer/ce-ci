@@ -50,6 +50,14 @@ locals {
     data.aws_iam_policy.access_ce_params.arn,
     data.aws_iam_policy.read_s3_minimal.arn,
     "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
-    aws_iam_policy.runner_deny_admin_params.arn,
   ]
+}
+
+# Attached here rather than through local.policies: the module sizes its attachments with
+# count = length(runner_iam_role_managed_policy_arns), and a policy ARN that this configuration
+# creates is unknown until apply, so it can't go in that list.
+resource "aws_iam_role_policy_attachment" "runner_deny_admin_params" {
+  for_each   = local.multi_runner_config_base
+  role       = module.multi-runner.runners_map[each.key].role_runner.name
+  policy_arn = aws_iam_policy.runner_deny_admin_params.arn
 }
