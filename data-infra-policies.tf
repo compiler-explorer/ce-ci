@@ -13,8 +13,8 @@ data "aws_iam_policy" "read_s3_minimal" {
   name = "ReadS3Minimal"
 }
 
-data "aws_iam_policy" "deny_admin_params" {
-  name = "DenyAdminParams"
+data "aws_iam_policy" "runner_parameter_access" {
+  name = "CeCiRunnerParameterAccess"
 }
 
 locals {
@@ -24,6 +24,6 @@ locals {
     data.aws_iam_policy.access_ce_params.arn,
     data.aws_iam_policy.read_s3_minimal.arn,
     "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
-    data.aws_iam_policy.deny_admin_params.arn,
+    data.aws_iam_policy.runner_parameter_access.arn,
   ]
 }
