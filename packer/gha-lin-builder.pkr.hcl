@@ -174,6 +174,11 @@ build {
       "sudo curl -f https://awscli.amazonaws.com/awscli-exe-linux-${local.aws_arch}.zip -o awscliv2.zip",
       "unzip awscliv2.zip",
       "sudo ./aws/install",
+      # Keep the kernel TLS module out: nothing here uses it, Ubuntu loads it at boot, and it is
+      # kernel attack surface for the jobs these runners execute. `install` rather than
+      # `blacklist` so it is not pulled in as a dependency either. Same as infra's setup-common.sh.
+      "echo 'install tls /bin/false' | sudo tee /etc/modprobe.d/ce-disable-tls.conf",
+      "sudo update-initramfs -u",
     ], var.custom_shell_commands)
   }
 
