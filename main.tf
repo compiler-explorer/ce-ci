@@ -5,14 +5,14 @@ locals {
   # Load runner configurations from Yaml files
   multi_runner_config_base = { for c in fileset("${path.module}/templates/runner-configs", "*.yaml") : trimsuffix(c, ".yaml") => yamldecode(file("${path.module}/templates/runner-configs/${c}")) }
 
-  # Augment builder runner configs with IAM policies from infra
+  # Augment runner configs with IAM policies from infra: one set for the library builders, a smaller one for the rest
   multi_runner_config = { for key, config in local.multi_runner_config_base : key => merge(
     config,
     {
       runner_config = merge(
         config.runner_config,
         {
-          runner_iam_role_managed_policy_arns = local.policies
+          runner_iam_role_managed_policy_arns = endswith(key, "-builder") ? local.builder_policies : local.runner_policies
         }
       )
     }
