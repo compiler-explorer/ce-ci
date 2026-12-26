@@ -14,8 +14,8 @@ You should have:
 ### 1. Check Current Version
 
 Current versions are in:
-- `lambdas-download/main.tf` (line 2, `version` local)
-- `main.tf` (line 20, module version)
+- `lambdas-download/main.tf` (`version` local)
+- `main.tf` (`version` of the `multi-runner` module)
 
 ### 2. Find Latest Release
 
@@ -46,7 +46,7 @@ Look for:
 ### 4. Update Lambda Downloader
 
 **Edit `lambdas-download/main.tf`:**
-- Update the `version` local to new version (line 2)
+- Update the `version` local to new version
 
 **Download new Lambda functions:**
 ```bash
@@ -58,7 +58,7 @@ cd ..
 ### 5. Update Main Module
 
 **Edit `main.tf`:**
-- Update module `version` to new version (line 20)
+- Update the `multi-runner` module's `version` to new version
 
 **Initialize Terraform with new module:**
 ```bash

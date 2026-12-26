@@ -14,7 +14,7 @@ The infrastructure supports multiple runner types defined in `templates/runner-c
 
 - linux-arm64 ARM64 Linux runners
 - linux-x64-builder Linux x64 library builders
-- linux-x64 Standard Linux x64 runners
+- linux-x64, linux-x64-medium, linux-x64-small Standard Linux x64 runners, in three sizes
 - windows-x64-win-builder Windows builders
 
 Each config specifies label matchers, AMI filters, instance types, scaling rules, and maximum runner count.
